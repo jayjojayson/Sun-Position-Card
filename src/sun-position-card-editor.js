@@ -372,19 +372,20 @@ class SunPositionCardEditor extends HTMLElement {
     const languageSelector = this.shadowRoot.getElementById('language');
     if (languageSelector) {
         languageSelector.selector = { select: { options: [
+            // Automatisch zuerst, danach alphabetisch nach Sprachname (lateinisch, dann kyrillisch)
             { value: "", label: this._localize('editor.language_auto') },
+            { value: "cs", label: "Čeština" },
+            { value: "da", label: "Dansk" },
             { value: "de", label: "Deutsch" },
             { value: "en", label: "English" },
+            { value: "es", label: "Español" },
             { value: "fr", label: "Français" },
             { value: "it", label: "Italiano" },
             { value: "nl", label: "Nederlands" },
             { value: "pl", label: "Polski" },
-            { value: "cs", label: "Čeština" },
-            { value: "ru", label: "Русский" },
-            { value: "sv", label: "Svenska" },
-            { value: "es", label: "Español" },
             { value: "pt", label: "Português do Brasil" },
-            { value: "da", label: "Dansk" },
+            { value: "sv", label: "Svenska" },
+            { value: "ru", label: "Русский" },
             { value: "uk", label: "Українська" }
         ], mode: "dropdown" } };
     }
