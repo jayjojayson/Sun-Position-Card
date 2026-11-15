@@ -68,6 +68,7 @@ export default {
     },
     editor: {
         entity: "Zon-entiteit",
+        title: "Titel (optioneel)",
 		moon_entity: "Maan-entiteit (optioneel)",
 		weather_entity: "Weer-entiteit (optioneel)",
 		temp_entity: "Temperatuur-entiteit (optioneel, overschrijft weer)",

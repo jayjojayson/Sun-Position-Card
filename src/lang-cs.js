@@ -68,6 +68,7 @@ export default {
     },
     editor: {
         entity: "Entita Slunce",
+        title: "Nadpis (volitelné)",
         moon_entity: "Entita Měsíce (volitelné)",
         weather_entity: "Entita počasí (volitelné)",
         temp_entity: "Entita teploty (volitelné, nahradí údaj z počasí)",

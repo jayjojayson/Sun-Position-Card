@@ -11,6 +11,7 @@ import br from './lang-br.js';
 import se from './lang-se.js';
 import es from './lang-es.js';
 import da from './lang-da.js';
+import uk from './lang-uk.js';
 
 const MOON_PHASES = [
   'new_moon', 'waxing_crescent', 'first_quarter', 'waxing_gibbous',
@@ -93,7 +94,7 @@ const moonEvents = (now, lat, lng) => {
 };
 
 console.log(
-  "%c☀️ Sun-Position-Card v_2.3 ready",
+  "%c☀️ Sun-Position-Card v_2.4 ready",
   "background: #2ecc71; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold;"
 );
 
@@ -111,7 +112,7 @@ class SunPositionCard extends HTMLElement {
     this._created = false;
     // Eindeutige ID-Präfixe für SVG-Verläufe/Clips (mehrere Cards auf einem Dashboard)
     this._uid = 'spc' + Math.random().toString(36).slice(2, 8);
-    this.langs = { de, en, fr, it: ita, nl, pl, cs, ru, sv: se, pt: br, es, da };
+    this.langs = { de, en, fr, it: ita, nl, pl, cs, ru, sv: se, pt: br, es, da, uk };
   }
 
   // Mondphase vereinheitlichen (z.B. "Waxing crescent" -> "waxing_crescent").
@@ -733,6 +734,14 @@ class SunPositionCard extends HTMLElement {
 
     const config = this.config;
     if (!config) return;
+
+    // Optionaler Card-Titel (Kopfzeile von ha-card wie bei den HA-Standardkarten), leer = kein Titel
+    const haCard = this.querySelector('ha-card');
+    const cardTitle = typeof config.title === 'string' ? config.title.trim() : '';
+    if (haCard && (haCard.getAttribute('header') || '') !== cardTitle) {
+      if (cardTitle) haCard.setAttribute('header', cardTitle);
+      else haCard.removeAttribute('header');
+    }
 
     const entityId = config.entity;
     const state = hass.states[entityId];
@@ -1619,7 +1628,7 @@ class SunPositionCard extends HTMLElement {
   }
 
   getCardSize() {
-    return 3;
+    return this.config?.title ? 4 : 3;
   }
 
   static async getConfigElement() {

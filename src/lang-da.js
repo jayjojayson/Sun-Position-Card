@@ -68,6 +68,7 @@ export default {
     },
     editor: {
         entity: "Sol-entitet",
+        title: "Titel (valgfri)",
         moon_entity: "Måne-entitet (valgfri)",
         weather_entity: "Vejr-entitet (valgfri)",
         temp_entity: "Temperatur-entitet (valgfri, tilsidesætter vejr)",

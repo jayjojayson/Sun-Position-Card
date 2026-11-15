@@ -68,6 +68,7 @@ export default {
     },
     editor: {
         entity: "Sun Entity",
+        title: "Title (optional)",
         moon_entity: "Moon Entity (Optional)",
         weather_entity: "Weather Entity (Optional)",
         temp_entity: "Temperature Entity (Optional, overrides weather)",

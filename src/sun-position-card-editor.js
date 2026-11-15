@@ -11,6 +11,7 @@ import br from './lang-br.js';
 import se from './lang-se.js';
 import es from './lang-es.js';
 import da from './lang-da.js';
+import uk from './lang-uk.js';
 
 const fireEvent = (node, type, detail, options) => {
   options = options || {};
@@ -28,7 +29,7 @@ const fireEvent = (node, type, detail, options) => {
 class SunPositionCardEditor extends HTMLElement {
   constructor() {
     super();
-    this.langs = { de, en, fr, it: ita, nl, pl, cs, ru, sv: se, pt: br, es, da };
+    this.langs = { de, en, fr, it: ita, nl, pl, cs, ru, sv: se, pt: br, es, da, uk };
     this._initialized = false;
   }
     
@@ -90,7 +91,12 @@ class SunPositionCardEditor extends HTMLElement {
       </style>
 
       <div class="card-config">
-        
+
+        <ha-selector
+          id="title"
+          label="${this._localize('editor.title')}"
+        ></ha-selector>
+
         <ha-selector
           id="entity"
           label="${this._localize('editor.entity')}"
@@ -265,6 +271,13 @@ class SunPositionCardEditor extends HTMLElement {
     `;
 
     // Hier setzen wir die Selector-Konfiguration programmatisch
+    // Optionaler Card-Titel
+    const titleSelector = this.shadowRoot.getElementById('title');
+    if (titleSelector) {
+        titleSelector.selector = { text: {} };
+        titleSelector.required = false;
+    }
+
     const entitySelector = this.shadowRoot.getElementById('entity');
     if (entitySelector) {
         entitySelector.selector = { entity: { domain: "sun" } };
@@ -371,7 +384,8 @@ class SunPositionCardEditor extends HTMLElement {
             { value: "sv", label: "Svenska" },
             { value: "es", label: "Español" },
             { value: "pt", label: "Português do Brasil" },
-            { value: "da", label: "Dansk" }
+            { value: "da", label: "Dansk" },
+            { value: "uk", label: "Українська" }
         ], mode: "dropdown" } };
     }
 
@@ -391,6 +405,7 @@ class SunPositionCardEditor extends HTMLElement {
         }
     };
 
+    add('title', 'value-changed');
     add('entity', 'value-changed');
     add('moon_entity', 'value-changed');
     add('weather_entity', 'value-changed');
@@ -445,6 +460,7 @@ class SunPositionCardEditor extends HTMLElement {
         if(el) el.checked = val;
     };
 
+    setVal('title', config.title || '');
     setVal('entity', config.entity);
     setVal('moon_entity', config.moon_entity || '');
     setVal('weather_entity', config.weather_entity || '');

@@ -68,6 +68,7 @@ export default {
     },
     editor: {
         entity: "Entidade Solar",
+        title: "Título (opcional)",
         moon_entity: "Entidade Lunar (Opcional)",
         weather_entity: "Entidade de Clima (Opcional)",
         temp_entity: "Entidade de Temperatura (Opcional, substitui clima)",

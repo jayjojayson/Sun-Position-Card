@@ -68,6 +68,7 @@ export default {
     },
     editor: {
         entity: "Encja słońca",
+        title: "Tytuł (opcjonalnie)",
         moon_entity: "Encja księżyca (opcjonalnie)",
         weather_entity: "Encja pogody (opcjonalnie)",
         temp_entity: "Encja temperatury (opcjonalnie, nadpisuje pogodę)",
