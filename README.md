@@ -25,7 +25,7 @@ The moon phase sensor (usually `sensor.moon_phase`) is optional and is only requ
 
 To get the moon sensor, go to Settings → Devices & Services → Add integration and search for "Moon." This is Home Assistant's built-in moon integration.
 
-Translations for English, German, French, Italian, Dutch, Polish, Czech, Russian, Spanish, Swedish, Brazilian Portuguese and Danish are included. If you need another translation, open an issue with the [translation template](https://github.com/jayjojayson/Sun-Position-Card/issues/new?template=add-translation.md).
+Translations for English, German, French, Italian, Dutch, Polish, Czech, Russian, Spanish, Swedish, Brazilian Portuguese, Danish and Ukrainian are included. If you need another translation, open an issue with the [translation template](https://github.com/jayjojayson/Sun-Position-Card/issues/new?template=add-translation.md).
 
 If you like the Card, I would appreciate a Star rating ⭐ from you. 🤗
 
@@ -113,6 +113,7 @@ Although the UI configuration is recommended, the card can also be configured ma
 | ------------------------ | --------- | ----------------------------- | ----------- |
 | `type`                   | `string`  | **required**                  | `custom:sun-position-card` |
 | `entity`                 | `string`  | **required**                  | The sun entity, usually `sun.sun`. |
+| `title`                  | `string`  |                               | Optional card title shown as header, like on the standard HA cards. Empty = no title. |
 | `moon_entity`            | `string`  |                               | Moon phase sensor, usually `sensor.moon_phase`. |
 | `weather_entity`         | `string`  |                               | Weather entity for the weather badge and the `weather` entry. |
 | `temp_entity`            | `string`  |                               | Temperature sensor, overrides the temperature of the weather entity. |
@@ -139,7 +140,7 @@ Although the UI configuration is recommended, the card can also be configured ma
 | `show_degrees_in_list`   | `boolean` | `false`                       | Show azimuth and elevation in the time list. |
 | `show_dividers`          | `boolean` | `true`                        | Show dividers between the times. |
 | `use_12h_format`         | `boolean` | `false`                       | Use the 12-hour format (AM/PM). |
-| `language`               | `string`  | Home Assistant language       | `de`, `en`, `fr`, `it`, `nl`, `pl`, `cs`, `ru`, `sv`, `es`, `pt`, `da` |
+| `language`               | `string`  | Home Assistant language       | `de`, `en`, `fr`, `it`, `nl`, `pl`, `cs`, `ru`, `sv`, `es`, `pt`, `da`, `uk` |
 | `hemisphere`             | `string`  | `auto`                        | `auto` (from the latitude of your HA location), `north` or `south`. YAML only. |
 | `morning_azimuth`        | `number`  | `150`                         | Azimuth threshold for morning. |
 | `noon_azimuth`           | `number`  | `200`                         | Azimuth threshold for noon. |
@@ -318,5 +319,6 @@ Thanks to everyone who contributed to this card:
 - Swedish: [@MatAhman](https://github.com/MatAhman)
 - Danish: [@strickeraxelsen](https://github.com/strickeraxelsen)
 - Russian: [@undel-gh](https://github.com/undel-gh)
+- Ukrainian: [@tikondrus](https://github.com/tikondrus)
 
 Thanks also to everyone who reported bugs and shared ideas.

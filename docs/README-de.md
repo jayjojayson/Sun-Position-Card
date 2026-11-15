@@ -22,7 +22,7 @@ Die Karte ist vollständig über die Benutzeroberfläche des Karteneditors konfi
 Du benötigst die sun.sun-Entität, die von Home Assistant bereitgestellt wird, sobald dein Home-Standort konfiguriert ist. Die moon.phase-Entität ist optional und wird nur benötigt, um die aktuelle Mondphase anzuzeigen.
 Um den Mond-Sensor zu erhalten, gehe zu Einstellungen → Geräte & Dienste → Integration hinzufügen und suche nach Mond. Dies ist die integrierte Mond-Integration von Home Assistant.
 
-Übersetzungen für Englisch, Deutsch, Französisch, Italienisch, Niederländisch, Polnisch, Tschechisch, Russisch, Spanisch, Schwedisch, Brasilianisches Portugiesisch und Dänisch sind enthalten. Für weitere Sprachen kannst du ein Issue mit der [Übersetzungs-Vorlage](https://github.com/jayjojayson/Sun-Position-Card/issues/new?template=add-translation.md) erstellen.
+Übersetzungen für Englisch, Deutsch, Französisch, Italienisch, Niederländisch, Polnisch, Tschechisch, Russisch, Spanisch, Schwedisch, Brasilianisches Portugiesisch, Dänisch und Ukrainisch sind enthalten. Für weitere Sprachen kannst du ein Issue mit der [Übersetzungs-Vorlage](https://github.com/jayjojayson/Sun-Position-Card/issues/new?template=add-translation.md) erstellen.
 
 Wenn euch die custom Card gefällt, würde ich mich sehr über eine Sternebewertung ⭐ freuen. 🤗
 
@@ -141,6 +141,7 @@ Obwohl die UI-Konfiguration empfohlen wird, kann die Karte auch manuell über de
 | ------------------------ | --------- | ----------------------------- | ------------ |
 | `type`                   | `string`  | **Pflicht**                   | `custom:sun-position-card` |
 | `entity`                 | `string`  | **Pflicht**                   | Die Entität Sonne, normalerweise `sun.sun`. |
+| `title`                  | `string`  |                               | Optionaler Card-Titel als Kopfzeile wie bei den HA-Standardkarten. Leer = kein Titel. |
 | `moon_entity`            | `string`  |                               | Mondphasen-Sensor, normalerweise `sensor.moon_phase`. |
 | `weather_entity`         | `string`  |                               | Wetter-Entität für das Wetter-Badge und den Eintrag `weather`. |
 | `temp_entity`            | `string`  |                               | Temperatursensor, überschreibt die Temperatur der Wetter-Entität. |
@@ -167,7 +168,7 @@ Obwohl die UI-Konfiguration empfohlen wird, kann die Karte auch manuell über de
 | `show_degrees_in_list`   | `boolean` | `false`                       | Azimut und Höhe in der Zeitliste anzeigen. |
 | `show_dividers`          | `boolean` | `true`                        | Trennlinien zwischen den Zeiten anzeigen. |
 | `use_12h_format`         | `boolean` | `false`                       | 12-Stunden-Format (AM/PM) verwenden. |
-| `language`               | `string`  | Sprache von Home Assistant    | `de`, `en`, `fr`, `it`, `nl`, `pl`, `cs`, `ru`, `sv`, `es`, `pt`, `da` |
+| `language`               | `string`  | Sprache von Home Assistant    | `de`, `en`, `fr`, `it`, `nl`, `pl`, `cs`, `ru`, `sv`, `es`, `pt`, `da`, `uk` |
 | `hemisphere`             | `string`  | `auto`                        | `auto` (aus dem Breitengrad des HA-Standorts), `north` oder `south`. Nur per YAML. |
 | `morning_azimuth`        | `number`  | `150`                         | Azimut-Grenzwert für den Morgen. |
 | `noon_azimuth`           | `number`  | `200`                         | Azimut-Grenzwert für den Mittag. |
@@ -354,6 +355,7 @@ Danke an alle, die zu dieser Card beigetragen haben:
 - Schwedisch: [@MatAhman](https://github.com/MatAhman)
 - Dänisch: [@strickeraxelsen](https://github.com/strickeraxelsen)
 - Russisch: [@undel-gh](https://github.com/undel-gh)
+- Ukrainisch: [@tikondrus](https://github.com/tikondrus)
 
 Danke auch an alle, die Fehler gemeldet und Ideen beigesteuert haben.
 
